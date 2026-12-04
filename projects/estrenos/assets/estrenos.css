@@ -50,3 +50,8 @@ a {color:var(--jm-primary,#245b5f)}
 .personal-rating[data-rating="recommended"] {background:#dcfce7;color:#14532d}
 .personal-rating[data-rating="neutral"] {background:#fef3c7;color:#713f12}
 .personal-rating[data-rating="dismissed"] {background:#fee2e2;color:#7f1d1d}
+
+.catalog-filters {display:flex;flex-wrap:wrap;gap:1rem;margin-block:1.5rem}
+.catalog-filters label {display:flex;flex-direction:column;gap:.3rem;font-weight:650}
+.catalog-filters select {min-width:12rem;max-width:100%;padding:.55rem .7rem;border:1px solid #697983;border-radius:6px;background:#fff;color:#1f2933;font:inherit}
+tr[hidden] {display:none}

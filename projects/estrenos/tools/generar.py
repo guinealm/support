@@ -109,7 +109,7 @@ def render(source, fecha):
 <a class="skip-link" href="#informe">Saltar al informe</a>
 <header class="site-header"><div class="header-inner">
 <a class="site-brand" href="../../"><img src="https://common.jumalenin.com/assets/img/logo-horizontal.svg" alt="Jumalenin Support"></a>
-<nav class="site-nav" aria-label="Principal"><a href="../../">Support</a><a href="#informe">Informe semanal</a></nav>
+
 </div></header>
 <main class="site-main">
 <section class="hero"><div class="container">
@@ -168,6 +168,7 @@ def update_archive(root, fecha, content):
             lambda _: report_selector(date, pages), page, count=1, flags=re.S)
         if matches != 1:
             raise ValueError("Falta la fecha del informe: " + date)
+        page = re.sub(r'<nav class="site-nav"[^>]*>.*?</nav>', '', page, flags=re.S)
         prepared[root / f"informe-{date}.html"] = add_button(page)
     prepared[index] = prepared[root / f"informe-{max(pages)}.html"]
     prepared[root / 'recomendados.html'] = render_catalog({

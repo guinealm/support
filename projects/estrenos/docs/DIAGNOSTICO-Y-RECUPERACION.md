@@ -182,3 +182,14 @@ Diagnóstico contrastado con comandos y cierres de ambos chats, nota provisional
 estado persistido y resultado de la recuperación. Referencias locales verificadas.
 Sin cambios en informes, cifras, generador, calendario o envíos. Sin SQL, commits,
 push ni despliegues.
+
+
+## Recuperación del 4 de diciembre de 2026
+
+El navegador integrado volvió a estar disponible y permitió cargar las fuentes que fallaban en la consulta web. La sesión inicial de control de Edge había sido detenida por la herramienta al no identificar su URL. Comprobar el inventario actual antes de repetir ese diagnóstico.
+
+Para los colores profesionales leer primero .pro-reviews-chart .legend .bias-pos, .bias-neu y .bias-neg. Si falta el gráfico, inspeccionar #pro-reviews y contar los indicadores .pro-crit-med i con title de tendencia y clases pos, neu y neg. Hacerlo solo cuando se haya comprobado que es la lista completa y que no existe un enlace de mostrar más críticas. Las fichas con dos o tres críticas pueden tener todos los colores sin gráfico agregado. Evitar confundir los contadores de críticas de usuarios con profesionales.
+
+Esperar a que h1 esté visible tras cada navegación. La lectura inmediata puede devolver un documento aún vacío. Guardar evidencia en lotes pequeños, ya que un timeout de ejecución puede reiniciar las variables del navegador.
+
+Conservar nota, votos, desglose, porcentaje y motivo concreto. Si un umbral conocido ya se incumple, explicarlo en el resultado. Una lectura incompleta no permite afirmar que FilmAffinity carece de datos.

@@ -55,15 +55,32 @@ def render_catalog(pages):
         if item['series']:
             title = re.sub(r'\s*\((?:mini)?serie\)', '', title, flags=re.I)
             title += ' <span class="format-badge">Serie</span>'
+        media_text = html.unescape(re.sub(r'<[^>]+>', ' ', ' '.join(item['media'])))
+        platforms = [value for pattern, value in [
+            (r'\bcines?\b', 'cine'), (r'netflix', 'netflix'),
+            (r'prime|amazon', 'prime'), (r'movistar', 'movistar'), (r'filmin', 'filmin')
+        ] if re.search(pattern, media_text, re.I)]
+        format_value = 'serie' if item['series'] else 'pelicula'
         attributes = 'class="selected"' if key in selected else 'data-personal-only hidden'
-        rows.append(f'<tr data-title-key="{html.escape(key, quote=True)}" {attributes}>'
+        rows.append(f'<tr data-title-key="{html.escape(key, quote=True)}" '
+                    f'data-format="{format_value}" data-platforms="{" ".join(platforms)}" {attributes}>'
                     f'<td class="seen-cell">{item["checkbox"]}</td><td>{title}</td>'
                     f'<td>{media}</td><td>{details}</td><td>{links}</td></tr>')
-    body = (f'<h2>Todos los recomendados · <span id="catalog-count">{len(selected)}</span> títulos y temporadas</h2>'
+    body = (f'<h2>Todos los recomendados · <span id="catalog-count" aria-live="polite">{len(selected)}</span> títulos y temporadas</h2>'
             '<p>Incluye las obras seleccionadas al menos una vez en los informes y las que has valorado como «Recomendable» en este navegador.</p>'
             '<p>El orden y los datos corresponden al último informe que seleccionó cada obra o, si solo la has recomendado tú, '
             'al último informe donde apareció. Las plataformas recogen las menciones históricas, '
             'no la disponibilidad actual. Consulta los informes enlazados para sus advertencias, cobertura y fechas efectivas de consulta.</p>'
+            '<div class="catalog-filters" id="catalog-filters" role="group" aria-label="Filtrar recomendados">'
+            '<label for="catalog-format">Tipo de soporte<select id="catalog-format">'
+            '<option value="">Películas y series</option><option value="pelicula">Películas</option>'
+            '<option value="serie">Series</option></select></label>'
+            '<label for="catalog-platform">Plataforma<select id="catalog-platform">'
+            '<option value="">Todas las plataformas</option><option value="cine">Cine</option>'
+            '<option value="netflix">Netflix</option><option value="prime">Prime</option>'
+            '<option value="movistar">Movistar</option><option value="filmin">Filmin</option>'
+            '</select></label></div>'
+            '<p id="catalog-empty" role="status" hidden>No hay recomendaciones para esta selección.</p>'
             '<div class="table-scroll" role="region" tabindex="0" aria-label="Todos los recomendados"><table>'
             '<caption>Recomendaciones acumuladas</caption><thead><tr><th scope="col">Vista</th>'
             '<th scope="col">Título</th><th scope="col">Medios / plataformas registrados</th>'
@@ -76,5 +93,6 @@ def render_catalog(pages):
     page = page.replace(BUTTON, '<p class="catalog-action"><a class="catalog-button" href="index.html">Volver al informe semanal</a></p>')
     page = re.sub(r'<nav class="report-nav".*?</nav>', '', page, flags=re.S)
     page = re.sub(r'<article id="informe">.*?</article>', lambda _: '<article id="informe">' + body + '</article>', page, flags=re.S)
-    page = page.replace('href="#informe">Informe semanal', 'href="index.html">Informe semanal')
+    page = re.sub(r'<nav class="site-nav"[^>]*>.*?</nav>', '', page, flags=re.S)
+    page = page.replace('</body>', '<script src="assets/catalogo.js" defer></script>\n</body>')
     return page
