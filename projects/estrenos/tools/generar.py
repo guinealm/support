@@ -114,7 +114,7 @@ def render(source, fecha):
 <main class="site-main">
 <section class="hero"><div class="container">
 <p class="eyebrow">CINE Y PLATAFORMAS</p><h1>Seguimiento de estrenos</h1>
-<p>Películas y series evaluadas con las notas del público y las críticas profesionales de FilmAffinity.</p>
+<p>Películas y series evaluadas con valoraciones del público y críticas profesionales.</p>
 <p class="version">Última versión del informe: <time datetime="{fecha}">{display_date}</time></p>
 </div></section>
 <div class="container report-container">
@@ -129,6 +129,34 @@ def render(source, fecha):
 </div></main>
 <footer class="site-footer"><div class="container"><p>Jumalenin Support · Estrenos. Disponibilidad orientativa a la fecha del informe.</p><a href="#informe">Volver al informe</a></div></footer>
 </body></html>''', count, selected
+
+def add_selection_note(page):
+    page = page.replace(
+        "Películas y series evaluadas con las notas del público y las críticas profesionales de FilmAffinity.",
+        "Películas y series evaluadas con valoraciones del público y críticas profesionales.")
+    page = re.sub(r'<details class="selection-criteria">.*?</details>\s*', '', page, flags=re.S)
+    note = (
+        '<details class="selection-criteria"><summary>Cómo se seleccionan los títulos</summary>'
+        '<div class="selection-criteria-body">'
+        '<p>Se selecciona un título cuando supera ambos umbrales de valoración y se confirma '
+        'su estreno o incorporación dentro del periodo del informe.</p>'
+        '<ul><li><strong>Nota pública superior a 6 sobre 10.</strong></li>'
+        '<li><strong>Más del 70 % de críticas profesionales positivas.</strong> '
+        'El porcentaje se calcula dividiendo las positivas entre el total de positivas, neutras y negativas.</li>'
+        '<li><strong>Acceso incluido en el abono de la plataforma.</strong> Se comprueba que el título '
+        'se pueda ver sin alquiler, compra ni canales adicionales. En Movistar se verifica el plan independiente.</li></ul>'
+        '<p>Menos de <strong>100 votos</strong> o de <strong>5 críticas profesionales</strong> '
+        'se señala como muestra pequeña y permite igualmente seleccionar el título.</p>'
+        '<p>Las comprobaciones incompletas quedan pendientes. En las series, la nota y las críticas '
+        'pueden corresponder a la serie completa; el informe identifica la temporada cuando está acreditada.</p>'
+        '<p class="criteria-source">Las notas, votos y clasificación de las críticas por colores proceden '
+        'de FilmAffinity. V/A/R indica positivas (verdes), neutras (amarillas) y negativas (rojas). '
+        'Por ejemplo, 40 positivas de un total de 49 críticas equivalen al 81,63 %.</p>'
+        '<p class="criteria-source">Estos son los criterios vigentes. Los informes históricos conservan '
+        'los criterios y resultados correspondientes a su fecha.</p>'
+        '</div></details>')
+    return page.replace('<aside class="reading-note"', note + '\n<aside class="reading-note"', 1)
+
 
 def report_selector(fecha, dates):
     display = datetime.date.fromisoformat(fecha).strftime("%d/%m/%Y")
@@ -169,7 +197,7 @@ def update_archive(root, fecha, content):
         if matches != 1:
             raise ValueError("Falta la fecha del informe: " + date)
         page = re.sub(r'<nav class="site-nav"[^>]*>.*?</nav>', '', page, flags=re.S)
-        prepared[root / f"informe-{date}.html"] = add_button(page)
+        prepared[root / f"informe-{date}.html"] = add_selection_note(add_button(page))
     prepared[index] = prepared[root / f"informe-{max(pages)}.html"]
     prepared[root / 'recomendados.html'] = render_catalog({
         date: prepared[root / f"informe-{date}.html"] for date in pages})

@@ -55,3 +55,10 @@ a {color:var(--jm-primary,#245b5f)}
 .catalog-filters label {display:flex;flex-direction:column;gap:.3rem;font-weight:650}
 .catalog-filters select {min-width:12rem;max-width:100%;padding:.55rem .7rem;border:1px solid #697983;border-radius:6px;background:#fff;color:#1f2933;font:inherit}
 tr[hidden] {display:none}
+
+.selection-criteria {margin-block:0 1.5rem;border:1px solid var(--jm-border,#d7dee2);border-radius:8px;background:#fff}
+.selection-criteria summary {padding:1rem;cursor:pointer;font-weight:700;color:var(--jm-primary,#245b5f)}
+.selection-criteria-body {padding:0 1.2rem 1rem}
+.selection-criteria-body li {margin-block:.5rem}
+.selection-criteria-body p:last-child {margin-bottom:0}
+.criteria-source {font-size:.9rem;color:var(--jm-text,#1f2933)}

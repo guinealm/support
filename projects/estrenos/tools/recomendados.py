@@ -87,6 +87,7 @@ def render_catalog(pages):
             '<th scope="col">Datos del informe</th><th scope="col">Informes de referencia</th>'
             '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>')
     page = pages[max(pages)]
+    page = re.sub(r'<details class="selection-criteria">.*?</details>\s*', '', page, flags=re.S)
     page = re.sub(r'<title>.*?</title>', '<title>Todos los recomendados · Estrenos · Jumalenin</title>', page)
     page = page.replace('<h1>Seguimiento de estrenos</h1>', '<h1>Todos los recomendados</h1>')
     page = re.sub(r'<details class="version report-history">.*?</details>', '', page, flags=re.S)
